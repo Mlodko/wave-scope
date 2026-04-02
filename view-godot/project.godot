@@ -1,0 +1,38 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="oscilloscope"
+run/main_scene="uid://6a75n7m7lof"
+config/features=PackedStringArray("4.5", "Forward Plus")
+config/icon="res://icon.svg"
+
+[audio]
+
+driver/driver="ALSA"
+
+[display]
+
+window/size/viewport_width=512
+window/size/viewport_height=512
+window/size/borderless=true
+window/stretch/mode="canvas_items"
+
+[editor]
+
+movie_writer/movie_file="/home/mlodko/dev/godot/oscilloscope/movie.avi"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.039215688, 0.08235294, 0.039215688, 1)

@@ -1,0 +1,104 @@
+[gd_scene load_steps=9 format=3 uid="uid://6a75n7m7lof"]
+
+[ext_resource type="Shader" uid="uid://dd1bqw0vitdwa" path="res://fader_screen.gdshader" id="1_l6mj0"]
+[ext_resource type="Script" uid="uid://c7a3ok8531kv8" path="res://drawer.gd" id="2_104k0"]
+[ext_resource type="AudioStream" uid="uid://ic8x3s1225xb" path="res://Globetrotter.wav" id="2_ndnin"]
+[ext_resource type="Script" uid="uid://bcrmcyn7pk6hs" path="res://signal_listener.gd" id="3_104k0"]
+[ext_resource type="Shader" uid="uid://cak6t5dfdk34a" path="res://crt.gdshader" id="5_j0bqa"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ndnin"]
+shader = ExtResource("1_l6mj0")
+shader_parameter/fade_speed = 0.210000009975
+shader_parameter/background_threshold = 0.10000000475
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xui7d"]
+shader = ExtResource("5_j0bqa")
+shader_parameter/brightness = 0.9870000468825
+shader_parameter/contrast = 1.08
+shader_parameter/saturation = 1.1
+shader_parameter/gamma = 1.05
+shader_parameter/curvature = 0.14
+shader_parameter/corner_soften = 0.06
+shader_parameter/vignette = 0.0
+shader_parameter/scanline_strength = 0.95
+shader_parameter/scanline_density = 1.15
+shader_parameter/interlace_strength = 0.2
+shader_parameter/mask_strength = 0.22
+shader_parameter/mask_scale = 1.0
+shader_parameter/chroma_offset_px = 1.6
+shader_parameter/luma_smear_px = 2.2
+shader_parameter/jitter_px = 1.8
+shader_parameter/wobble_px = 0.6670000316825
+shader_parameter/tape_noise = 0.1370000065075
+shader_parameter/tape_lines = 0.35
+shader_parameter/roll_speed = 0.1
+shader_parameter/roll_strength = 0.15
+shader_parameter/glow_strength = 2.0
+shader_parameter/glow_threshold = 0.0670000031825
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_ndnin"]
+viewport_path = NodePath("SubViewportContainer/SubViewport")
+
+[node name="Node2D" type="Node2D"]
+
+[node name="SignalListener" type="Node" parent="."]
+script = ExtResource("3_104k0")
+buffer_size = 1024
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_ndnin")
+autoplay = true
+bus = &"Oscilloscope"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 10
+visible = false
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="CanvasLayer"]
+visible = false
+position = Vector2(256, 255.99998)
+scale = Vector2(2.56, 2.56)
+copy_mode = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+offset_right = 512.0
+offset_bottom = 512.0
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+transparent_bg = true
+canvas_item_default_texture_repeat = 1
+render_target_clear_mode = 1
+render_target_update_mode = 4
+
+[node name="Drawer" type="Node2D" parent="SubViewportContainer/SubViewport"]
+unique_name_in_owner = true
+script = ExtResource("2_104k0")
+scale_factor = 1.0
+max_gap_factor = 1.0
+
+[node name="ColorRect2" type="ColorRect" parent="SubViewportContainer/SubViewport"]
+material = SubResource("ShaderMaterial_ndnin")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0.40069774, 0.40069774, 0.40069768, 1)
+
+[node name="ColorRect" type="ColorRect" parent="SubViewportContainer/SubViewport"]
+visible = false
+material = SubResource("ShaderMaterial_xui7d")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_right = 512.0
+offset_bottom = 512.0
+texture = SubResource("ViewportTexture_ndnin")
+expand_mode = 5

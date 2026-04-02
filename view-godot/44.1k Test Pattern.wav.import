@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cokumne0khqk0"
+path="res://.godot/imported/44.1k Test Pattern.wav-451f29149b31ff78d002701fc1cda16c.sample"
+
+[deps]
+
+source_file="res://44.1k Test Pattern.wav"
+dest_files=["res://.godot/imported/44.1k Test Pattern.wav-451f29149b31ff78d002701fc1cda16c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=true
+edit/loop_mode=2
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0
